@@ -63,7 +63,7 @@ describe('descargos por PEPS (Anexo 24, apartado A, fr. II, inciso c)', () => {
   test('avisa si se destruye más desperdicio del que generó la producción', () => {
     const d = base();
     d.salidas = [{ pedimento: 'AV1', clave: 'DST', fecha: '2026-05-01', articulo: 'A', cantidad: 3 }];
-    expect(calcular(d).avisos.some((a) => /solo había generado 0/.test(a.texto))).toBe(true);
+    expect(calcular(d).avisos.some((a) => /solo había dejado 0/.test(a.texto))).toBe(true);
   });
   test('marca descargos de pedimentos que ya habían vencido', () => {
     const d = base();

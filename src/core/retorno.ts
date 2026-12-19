@@ -132,7 +132,7 @@ export interface Resultado {
   descargos: Descargo[];
   faltantes: Faltante[];
   porFraccion: SaldoFraccion[];
-  /** Desperdicio que generó la producción y todavía no se destruye ni retorna. */
+  /** Desperdicio que dejó la producción y todavía no se destruye ni retorna. */
   desperdicioPendiente: Record<string, number>;
   avisos: Aviso[];
   totales: { valorSaldo: number; valorVencido: number; valorProximo: number; lotesVencidos: number; lotesProximos: number };
@@ -203,7 +203,7 @@ export function calcular(d: Datos): Resultado {
       // La destrucción descarga desperdicio que ya generó la producción.
       const pendiente = desperdicioPendiente[s.articulo] ?? 0;
       if (s.cantidad > pendiente + 1e-9)
-        avisos.push({ tipo: 'alerta', texto: `La destrucción ${s.pedimento} declara ${s.cantidad} de ${s.articulo}, pero la producción solo había generado ${redondear(pendiente)} de desperdicio a esa fecha.` });
+        avisos.push({ tipo: 'alerta', texto: `La destrucción ${s.pedimento} declara ${s.cantidad} de ${s.articulo}, pero la producción solo había dejado ${redondear(pendiente)} de desperdicio a esa fecha.` });
       desperdicioPendiente[s.articulo] = Math.max(0, redondear(pendiente - s.cantidad));
       descargar(i, s.fecha, s.articulo, s.cantidad, true);
       continue;

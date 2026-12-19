@@ -19,3 +19,6 @@ export function leerNumero(s: string): number {
   const limpio = s.replace(/[\s,$%]/g, '');
   return limpio === '' ? NaN : Number(limpio);
 }
+
+export const dolares = (x: number) => x.toLocaleString('es-MX', { style: 'currency', currency: 'USD', currencyDisplay: 'narrowSymbol', maximumFractionDigits: 0 }).replace(/^/, 'US');
+export const cantidad = (x: number) => x.toLocaleString('es-MX', { maximumFractionDigits: 4 });
