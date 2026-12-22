@@ -1,3 +1,5 @@
+<img src="public/favicon.svg" width="72" height="72" alt="">
+
 # Retorno
 
 **Que ninguna importación temporal se te venza en el país.** Retorno es un control de inventarios IMMEX al estilo del Anexo 24. Descarga por PEPS lo que exportas contra tus pedimentos de importación temporal y te dice tres cosas: cuánto queda en cada pedimento, cuánto hay por fracción y cuándo vence cada saldo según el artículo 108 de la Ley Aduanera. Tus archivos se leen en tu navegador y no se suben a ningún lado.
