@@ -3,6 +3,7 @@ import { SALIDAS, TIPOS, type Datos, type Resultado } from '../core/retorno';
 import { aCsv } from '../core/csv';
 import { fechaLarga } from '../core/fechas';
 import { cantidad, descargar, dolares } from '../formato';
+import { Deslizable } from './Deslizable';
 
 type Vista = 'saldos' | 'fracciones' | 'descargos' | 'desperdicio';
 
@@ -41,9 +42,9 @@ export function Reportes({ datos, r }: { datos: Datos; r: Resultado }) {
           Descargar CSV
         </button>
       </div>
-      <div className="segmentos pestanas" role="tablist" aria-label="Reporte">
+      <div className="segmentos pestanas" role="group" aria-label="Reporte">
         {VISTAS.map((v) => (
-          <button key={v.id} type="button" role="tab" className="segmento" aria-selected={vista === v.id} aria-pressed={vista === v.id} onClick={() => setVista(v.id)}>
+          <button key={v.id} type="button" className="segmento" aria-pressed={vista === v.id} onClick={() => setVista(v.id)}>
             {v.nombre}
           </button>
         ))}
@@ -55,7 +56,7 @@ export function Reportes({ datos, r }: { datos: Datos; r: Resultado }) {
             <input type="checkbox" checked={todos} onChange={(e) => setTodos(e.target.checked)} />
             <span>Mostrar también los renglones sin saldo</span>
           </label>
-          <div className="tabla-envoltura">
+          <Deslizable nombre="Saldo de cada renglón">
             <table className="tabla tabla--datos">
               <caption className="oculto">Saldo de cada renglón de importación temporal</caption>
               <thead>
@@ -93,12 +94,12 @@ export function Reportes({ datos, r }: { datos: Datos; r: Resultado }) {
                 })}
               </tbody>
             </table>
-          </div>
+          </Deslizable>
         </>
       )}
 
       {vista === 'fracciones' && (
-        <div className="tabla-envoltura">
+        <Deslizable nombre="Saldos por fracción">
           <table className="tabla tabla--datos">
             <caption className="oculto">Saldos por fracción arancelaria (Anexo 24, apartado A, fracción III, inciso c)</caption>
             <thead>
@@ -120,11 +121,11 @@ export function Reportes({ datos, r }: { datos: Datos; r: Resultado }) {
               ))}
             </tbody>
           </table>
-        </div>
+        </Deslizable>
       )}
 
       {vista === 'descargos' && (
-        <div className="tabla-envoltura">
+        <Deslizable nombre="Descargos">
           <table className="tabla tabla--datos">
             <caption className="oculto">Cada descargo con la salida y el pedimento de entrada del que salió</caption>
             <thead>
@@ -157,12 +158,12 @@ export function Reportes({ datos, r }: { datos: Datos; r: Resultado }) {
                 })}
             </tbody>
           </table>
-        </div>
+        </Deslizable>
       )}
 
       {vista === 'desperdicio' && (
         desperdicio.length ? (
-          <div className="tabla-envoltura">
+          <Deslizable nombre="Desperdicio pendiente">
             <table className="tabla tabla--datos">
               <caption className="oculto">Desperdicio que dejó la producción y falta destruir, donar o retornar</caption>
               <thead>
@@ -181,7 +182,7 @@ export function Reportes({ datos, r }: { datos: Datos; r: Resultado }) {
               </tbody>
             </table>
             <p className="bloque__nota">Sigue en los saldos de sus pedimentos hasta que se destruya, done o retorne; entonces se descarga por PEPS con la clave DST, H1 o V1.</p>
-          </div>
+          </Deslizable>
         ) : (
           <p className="bloque__nota">No hay desperdicio pendiente.</p>
         )
